@@ -10,6 +10,20 @@ description = "Streams that are ordered relative to external events"
 repository = "https://github.com/z-galaxy/ordered-stream"
 keywords = ["async", "stream", "timestamp"]
 categories = ["asynchronous"]
+# The tooling of the repository, such as its CI, git hooks and guidance for AI agents, is of no use
+# to those who build the crate.
+exclude = [
+    ".codespellrc",
+    ".commitlintrc.mjs",
+    ".editorconfig",
+    ".githooks/",
+    ".github/",
+    ".gitignore",
+    ".rustfmt.toml",
+    "AGENTS.md",
+    "CLAUDE.md",
+    "release-plz.toml",
+]
 
 [dependencies]
 futures-core = { version = "0.3", default-features = false }
