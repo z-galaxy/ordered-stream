@@ -67,7 +67,9 @@ where
         }
     }
     if skip_retry {
-        retry.map(|r| *r = None);
+        if let Some(r) = retry {
+            *r = None;
+        }
     }
     match best {
         _ if has_pending => Poll::Pending,

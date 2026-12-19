@@ -150,6 +150,10 @@ where
     ///
     /// This method returns the source streams along with any buffered item and its
     /// ordering.
+    #[expect(
+        clippy::type_complexity,
+        reason = "the API returns this tuple, which a type alias would only obscure"
+    )]
     pub fn into_inner(self) -> (A, B, Option<(A::Data, A::Ordering)>) {
         let item = match self.state {
             JoinState::A(a, o) => Some((a, o)),
@@ -183,6 +187,10 @@ where
     /// At most one of the two sides will be `Some`.  The returned item is a candidate for being
     /// the next item returned by the joined stream, but it could not be returned by the most
     /// recent [`OrderedStream::poll_next_before`] call.
+    #[expect(
+        clippy::type_complexity,
+        reason = "the API returns this tuple, which a type alias would only obscure"
+    )]
     pub fn peek_buffered(
         self: Pin<&mut Self>,
     ) -> (
