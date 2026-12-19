@@ -7,7 +7,7 @@ edition = "2024"
 rust-version = "1.85"
 
 description = "Streams that are ordered relative to external events"
-repository = "https://github.com/danieldg/ordered-stream"
+repository = "https://github.com/z-galaxy/ordered-stream"
 keywords = ["async", "stream", "timestamp"]
 
 [dependencies]
