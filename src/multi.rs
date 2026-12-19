@@ -212,7 +212,7 @@ mod test {
     }
 
     #[test]
-    fn join_mutiple() {
+    fn join_multiple() {
         futures_executor::block_on(async {
             pub struct RemoteLogSource {
                 stream: Pin<Box<dyn Stream<Item = Message>>>,
