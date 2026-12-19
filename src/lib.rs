@@ -247,12 +247,12 @@ impl<T, D, E> PollResult<T, Result<D, E>> {
     }
 }
 
-/// A [`Future`](core::future::Future) that produces an item with an associated ordering.
+/// A [`Future`] that produces an item with an associated ordering.
 ///
 /// This is equivalent to an [`OrderedStream`] that always produces exactly one item.  This trait
 /// is not very useful on its own; see [`FromFuture`] to convert it to a stream.
 ///
-/// It is valid to implement both [`Future`](core::future::Future) and [`OrderedFuture`] on the
+/// It is valid to implement both [`Future`] and [`OrderedFuture`] on the
 /// same type.  In this case, unless otherwise documented by the implementing type, neither poll
 /// function should be invoked after either returns an output value.
 pub trait OrderedFuture {
