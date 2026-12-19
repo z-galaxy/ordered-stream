@@ -1,7 +1,9 @@
 use crate::*;
-use core::mem;
-use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::{
+    mem,
+    pin::Pin,
+    task::{Context, Poll},
+};
 
 pin_project_lite::pin_project! {
     /// A stream for the [`join`](fn.join.html) function.
@@ -98,8 +100,8 @@ impl<I, T: Ord> PollState<I, T> {
         let ordering = match (before, other_token) {
             (Some(u), Some(o)) => {
                 if *u > *o {
-                    // The other ordering is earlier - so a retry might let us upgrade a Pending to a
-                    // NoneBefore
+                    // The other ordering is earlier - so a retry might let us upgrade a Pending to
+                    // a NoneBefore
                     Some(o)
                 } else if retry {
                     // A retry will not improve matters, so don't bother
@@ -301,8 +303,8 @@ where
                 // buffer it.  However, we can return None because neither stream will produce
                 // items before the ordering passed in before.
                 //
-                // If before is either None or after A's ordering, B's NoneBefore return represents a
-                // promise to not produce an item before A's, so we can return A's item now.
+                // If before is either None or after A's ordering, B's NoneBefore return represents
+                // a promise to not produce an item before A's, so we can return A's item now.
                 match before {
                     Some(before) if ordering > *before => {
                         *this.state = JoinState::A(data, ordering);
@@ -383,21 +385,18 @@ where
 #[cfg(test)]
 mod test {
     extern crate alloc;
-    use crate::join;
-    use crate::FromFuture;
-    use crate::FromStream;
-    use crate::FromStreamDirect;
-    use crate::OrderedFuture;
-    use crate::OrderedStream;
-    use crate::OrderedStreamExt;
-    use crate::PollResult;
+    use crate::{
+        FromFuture, FromStream, FromStreamDirect, OrderedFuture, OrderedStream, OrderedStreamExt,
+        PollResult, join,
+    };
     use alloc::rc::Rc;
-    use core::cell::Cell;
-    use core::pin::Pin;
-    use core::task::{Context, Poll};
+    use core::{
+        cell::Cell,
+        pin::Pin,
+        task::{Context, Poll},
+    };
     use futures_executor::block_on;
-    use futures_util::pin_mut;
-    use futures_util::stream::iter;
+    use futures_util::{pin_mut, stream::iter};
 
     #[derive(Debug, PartialEq)]
     pub struct Message {

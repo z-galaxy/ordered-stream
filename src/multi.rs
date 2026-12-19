@@ -1,7 +1,9 @@
 use crate::*;
-use core::ops::DerefMut;
-use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::{
+    ops::DerefMut,
+    pin::Pin,
+    task::{Context, Poll},
+};
 
 fn poll_multiple_step<I, P, S>(
     streams: I,
@@ -145,8 +147,9 @@ where
 pin_project_lite::pin_project! {
     /// Join a collection of pinned [`OrderedStream`]s.
     ///
-    /// This is identical to [`JoinMultiple`], but accepts [`OrderedStream`]s that are not [`Unpin`] by
-    /// requiring that the collection provide a pinned [`IntoIterator`] implementation.
+    /// This is identical to [`JoinMultiple`], but accepts [`OrderedStream`]s that are not
+    /// [`Unpin`] by requiring that the collection provide a pinned [`IntoIterator`]
+    /// implementation.
     ///
     /// This is not a feature available in most `std` collections.  If you wish to use them, you
     /// should use `Box::pin` to make the stream [`Unpin`] before inserting it in the collection,
@@ -193,7 +196,11 @@ mod test {
 
     use crate::{FromStream, JoinMultiple, OrderedStream, OrderedStreamExt, PollResult};
     use alloc::{boxed::Box, rc::Rc, vec, vec::Vec};
-    use core::{cell::Cell, pin::Pin, task::Context, task::Poll};
+    use core::{
+        cell::Cell,
+        pin::Pin,
+        task::{Context, Poll},
+    };
     use futures_core::Stream;
     use futures_util::{pin_mut, stream::iter};
 

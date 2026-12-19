@@ -1,7 +1,9 @@
 use crate::*;
-use core::future::Future;
-use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::{
+    future::Future,
+    pin::Pin,
+    task::{Context, Poll},
+};
 use futures_core::{FusedStream, Stream};
 
 /// Helpers for chaining [`OrderedStream`]s.

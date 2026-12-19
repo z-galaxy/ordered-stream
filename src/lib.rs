@@ -1,8 +1,10 @@
 #![no_std]
 #![doc = include_str!("../README.md")]
 
-use core::pin::Pin;
-use core::task::{Context, Poll};
+use core::{
+    pin::Pin,
+    task::{Context, Poll},
+};
 
 /// A stream that produces items that are ordered according to some token.
 ///
