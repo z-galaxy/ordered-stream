@@ -55,4 +55,6 @@
  }
  ```
 
+ The crate is `no_std`: it needs neither `std` nor `alloc`.
+
 [`Stream`]: https://docs.rs/futures/latest/futures/stream/trait.Stream.html
