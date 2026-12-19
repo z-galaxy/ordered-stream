@@ -9,6 +9,7 @@ rust-version = "1.85"
 description = "Streams that are ordered relative to external events"
 repository = "https://github.com/z-galaxy/ordered-stream"
 keywords = ["async", "stream", "timestamp"]
+categories = ["asynchronous"]
 
 [dependencies]
 futures-core = "0.3"
