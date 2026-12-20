@@ -1,7 +1,7 @@
 [package]
 name = "ordered-stream"
 version = "0.2.0"
-authors = ["Daniel De Graaf <code@danieldg.net>", "Zeeshan Ali Khan <zeeshanak@gnome.org>"]
+authors = ["Daniel De Graaf <code@danieldg.net>", "Zeeshan Ali Khan <zeenix@z-gala.xyz>"]
 license = "MIT OR Apache-2.0"
 edition = "2024"
 rust-version = "1.85"
