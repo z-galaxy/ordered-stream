@@ -25,6 +25,10 @@ exclude = [
     "release-plz.toml",
 ]
 
+[lints.clippy]
+# Use `<module>/mod.rs` when a module has submodules in separate files.
+self_named_module_files = "warn"
+
 [dependencies]
 futures-core = { version = "0.3", default-features = false }
 pin-project-lite = "0.2"
