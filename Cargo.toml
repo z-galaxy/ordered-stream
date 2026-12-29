@@ -22,7 +22,6 @@ exclude = [
     ".rustfmt.toml",
     "AGENTS.md",
     "CLAUDE.md",
-    "release-plz.toml",
 ]
 
 [lints.clippy]
